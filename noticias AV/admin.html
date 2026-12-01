@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14213d">
+<title>Admin — Alvaro Velho Notícias</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca"><img src="assets/logo.png" alt="" class="logo"><h1><a href="index.html" style="text-decoration:none;color:inherit;">Alvaro Velho — Notícias</a></h1></div>
+  <nav><a href="index.html">Ver site</a></nav>
+</header>
+
+<main>
+  <div class="abas" id="abasAdmin" style="margin-bottom:24px;flex-wrap:wrap">
+    <button type="button" class="aba" data-aba="pendentes">Pendentes (<span id="badgePend">0</span>)</button>
+    <button type="button" class="aba" data-aba="publicadas">Publicadas</button>
+    <button type="button" class="aba" data-aba="nova">Nova oficial</button>
+    <button type="button" class="aba" data-aba="arquivo">Arquivo</button>
+    <button type="button" class="aba" data-aba="sugestoes">Sugestões</button>
+  </div>
+  <section data-aba="nova">
+    <h2>Publicar notícia oficial</h2>
+    <div id="aviso-oficial"></div>
+    <form id="form-oficial">
+      <label>Título
+        <input type="text" id="of-titulo" required maxlength="120">
+      </label>
+      <label>Texto
+        <textarea id="of-corpo" required></textarea>
+      </label>
+      <label>Imagem (opcional)
+        <input type="file" id="of-imagem" accept="image/*">
+      </label>
+    <label>Descrição da imagem (para quem não a consegue ver)
+      <input type="text" id="of-alt" maxlength="200" placeholder="Ex.: Alunos a jogar futebol no recreio">
+    </label>
+      <img id="of-previa" alt="" style="display:none;max-width:240px;margin:8px 0;border-radius:8px">
+      <button type="submit">Publicar já</button>
+    </form>
+  </section>
+
+  <section data-aba="pendentes" style="margin-top:40px;">
+    <h2>Notícias de alunos pendentes</h2>
+    <div id="pendentes"><p class="vazio">A carregar…</p></div>
+  </section>
+
+  <section data-aba="publicadas" style="margin-top:40px;">
+    <h2>Expiradas ou a expirar (≤15 dias)</h2>
+    <div id="expiram"><p class="vazio">A carregar…</p></div>
+  </section>
+
+  <section data-aba="publicadas" style="margin-top:40px;">
+    <h2>Notícias publicadas</h2>
+    <div id="publicadas"><p class="vazio">A carregar…</p></div>
+  </section>
+
+  <section data-aba="arquivo" style="margin-top:40px;">
+    <h2>Arquivo (rejeitadas e retiradas)</h2>
+    <div id="arquivo"><p class="vazio">A carregar…</p></div>
+  </section>
+
+  <section data-aba="sugestoes" style="margin-top:40px;">
+    <h2>Sugestões dos alunos</h2>
+    <div id="sugestoes"><p class="vazio">A carregar…</p></div>
+  </section>
+</main>
+
+<script type="module" src="pagina-admin.js"></script>
+
+<footer class="rodape">
+  <p>Alvaro Velho — Notícias · feito pelos e para os alunos</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Ficheiros internos que não devem ser públicos
+/*.sql  /404.html  404!
+/*.zip  /404.html  404!

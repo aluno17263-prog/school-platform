@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Como escrever uma boa notícia – Notícias Álvaro Velho</title>
+<meta name="description" content="Guia para os alunos: como escrever uma boa notícia para o site da escola, com estrutura, exemplo, regras para fotos e lista de verificação.">
+<link rel="canonical" href="https://noticias-alvaro-velho.netlify.app/guia.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Notícias Álvaro Velho">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Como escrever uma boa notícia">
+<meta property="og:description" content="Guia para os alunos escreverem notícias para o site da escola.">
+<meta property="og:url" content="https://noticias-alvaro-velho.netlify.app/guia.html">
+<meta property="og:image" content="https://noticias-alvaro-velho.netlify.app/assets/escola.jpg">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  .guia{ max-width:760px; }
+  .guia .intro{ font-size:1.1rem; color:var(--texto-suave); margin:0 0 28px; }
+  .guia h2{ margin:40px 0 12px; font-size:1.5rem; }
+  .guia h3{ font-family:'Fraunces',serif; margin:0 0 6px; font-size:1.1rem; }
+  .perguntas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:16px 0; }
+  .pergunta{
+    background:#fff; border:1px solid var(--linha); border-top:4px solid var(--sinal);
+    border-radius:8px; padding:16px 18px;
+  }
+  .pergunta strong{ display:block; font-family:'Fraunces',serif; font-size:1.15rem; color:var(--tinta); }
+  .pergunta span{ font-size:.92rem; color:var(--texto-suave); }
+  .duas{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
+  @media (max-width:620px){ .duas{ grid-template-columns:1fr; } }
+  .caixa{ border-radius:8px; padding:16px 20px; border:1px solid var(--linha); background:#fff; }
+  .caixa.sim{ border-left:4px solid var(--ok); }
+  .caixa.nao{ border-left:4px solid var(--erro); }
+  .caixa ul, .lista{ margin:8px 0 0; padding-left:20px; }
+  .caixa li, .lista li{ margin-bottom:6px; }
+  .exemplo{
+    background:#fff; border:1px solid var(--linha); border-left:4px solid var(--tinta);
+    border-radius:8px; padding:20px 22px; margin:16px 0;
+  }
+  .exemplo .rotulo{ font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--sinal); }
+  .exemplo h3{ font-size:1.35rem; margin:6px 0 10px; }
+  .exemplo p{ margin:0 0 10px; }
+  .checklist{ list-style:none; padding:0; margin:12px 0; display:flex; flex-direction:column; gap:10px; }
+  .checklist label{ display:flex; gap:12px; align-items:flex-start; font-weight:500; cursor:pointer; }
+  .checklist input{ margin-top:4px; width:18px; height:18px; accent-color:var(--sinal); flex-shrink:0; }
+  .accao{ text-align:center; margin-top:40px; }
+  .accao a{
+    display:inline-block; padding:14px 26px; border-radius:6px; color:#fff; font-weight:700;
+    text-decoration:none; background:linear-gradient(135deg,#d0450c,#b83a08);
+    box-shadow:0 3px 10px rgba(232,89,12,.3);
+  }
+  .accao a:hover{ filter:brightness(1.08); }
+  [data-tema="escuro"] .pergunta, [data-tema="escuro"] .caixa, [data-tema="escuro"] .exemplo{ background:#16203a; }
+  [data-tema="escuro"] .pergunta strong{ color:#fff; }
+  [data-tema="escuro"] .exemplo{ border-left-color:#3a4f80; }
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo">
+  <div class="marca"><img src="assets/logo.png" alt="" class="logo" width="48" height="48"><h1>Notícias Álvaro Velho</h1></div>
+  <nav aria-label="Menu principal"><a href="index.html">← Início</a></nav>
+</header>
+
+<main id="conteudo" class="guia" tabindex="-1">
+  <h2 style="margin-top:0;font-size:2rem">Como escrever uma boa notícia</h2>
+  <p class="intro">Uma boa notícia é clara, verdadeira e fácil de ler. Este guia ajuda-te a escrever a tua em poucos passos.</p>
+
+  <h2>1. Responde a cinco perguntas</h2>
+  <p>Antes de escreveres, garante que sabes responder a isto. Se faltar alguma resposta, ainda não tens notícia.</p>
+  <div class="perguntas">
+    <div class="pergunta"><strong>Quem?</strong><span>Que pessoas, turmas ou grupos estão envolvidos.</span></div>
+    <div class="pergunta"><strong>O quê?</strong><span>O que aconteceu ou vai acontecer.</span></div>
+    <div class="pergunta"><strong>Quando?</strong><span>Dia e hora, ou o período.</span></div>
+    <div class="pergunta"><strong>Onde?</strong><span>Em que sítio da escola ou fora dela.</span></div>
+    <div class="pergunta"><strong>Porquê?</strong><span>O motivo, ou porque é importante.</span></div>
+  </div>
+
+  <h2>2. Organiza o texto</h2>
+  <ol class="lista">
+    <li><strong>Título curto e claro</strong>, com poucas palavras, que diga do que trata a notícia.</li>
+    <li><strong>Primeiro parágrafo com o essencial</strong>: quem, o quê, quando e onde. Quem só ler isto já fica a saber o principal.</li>
+    <li><strong>Desenvolvimento</strong>: os detalhes, do mais importante para o menos importante.</li>
+    <li><strong>Citações</strong>, se houver: escreve o que a pessoa disse e o nome dela. Pede-lhe autorização antes.</li>
+    <li><strong>Fecho</strong>: o que acontece a seguir, ou uma frase que feche bem o assunto.</li>
+  </ol>
+
+  <h2>3. Exemplo</h2>
+  <div class="exemplo">
+    <span class="rotulo">Exemplo inventado, só para aprender</span>
+    <h3>Torneio de futsal junta 12 turmas no pavilhão</h3>
+    <p>Doze turmas do 7.º ao 9.º ano vão disputar, na sexta-feira, o torneio de futsal da escola. Os jogos começam às 10h00 no pavilhão desportivo e a final está marcada para as 12h30.</p>
+    <p>O torneio é organizado pelos professores de Educação Física, com a ajuda de alunos voluntários. Cada turma joga pelo menos dois jogos.</p>
+    <p>As inscrições fecham na quarta-feira. A turma vencedora fica com a taça até ao próximo torneio.</p>
+  </div>
+
+  <h2>4. Faz e não faças</h2>
+  <div class="duas">
+    <div class="caixa sim">
+      <h3>✓ Faz</h3>
+      <ul>
+        <li>Escreve só o que sabes que é verdade.</li>
+        <li>Usa frases curtas e português correto.</li>
+        <li>Relê e corrige erros antes de enviar.</li>
+        <li>Indica sempre a data e o local.</li>
+      </ul>
+    </div>
+    <div class="caixa nao">
+      <h3>✗ Não faças</h3>
+      <ul>
+        <li>Não inventes nem exageres.</li>
+        <li>Não insultes nem gozes com ninguém.</li>
+        <li>Não publiques moradas, telefones ou emails de outras pessoas.</li>
+        <li>Não copies textos de outros sites.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>5. Fotografias</h2>
+  <ul class="lista">
+    <li>Usa fotografias que tiraste tu, ou que tenhas autorização para usar.</li>
+    <li>Pede autorização às pessoas que aparecem na foto, antes de a publicares.</li>
+    <li>Escolhe fotos nítidas e que tenham a ver com a notícia.</li>
+    <li>Se alguém te pedir para retirar uma foto onde aparece, fala com um admin.</li>
+  </ul>
+
+  <h2>6. O que acontece depois de enviares</h2>
+  <ol class="lista">
+    <li>A tua notícia fica <strong>pendente</strong> até um admin a rever.</li>
+    <li>O admin lê-a e decide se pode ser <strong>publicada</strong> ou se é <strong>rejeitada</strong>.</li>
+    <li>Depois de publicada, cada notícia fica no ar durante <strong>90 dias</strong>.</li>
+  </ol>
+
+  <h2>7. Lista de verificação</h2>
+  <p>Antes de enviares, confirma:</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"> O título é curto e diz do que trata a notícia.</label></li>
+    <li><label><input type="checkbox"> O primeiro parágrafo responde a quem, o quê, quando e onde.</label></li>
+    <li><label><input type="checkbox"> Tudo o que escrevi é verdade.</label></li>
+    <li><label><input type="checkbox"> Li o texto de ponta a ponta e corrigi os erros.</label></li>
+    <li><label><input type="checkbox"> Tenho autorização para usar a foto e para citar as pessoas.</label></li>
+    <li><label><input type="checkbox"> Não pus dados pessoais de ninguém.</label></li>
+  </ul>
+
+  <p class="accao"><a href="submeter.html">✍️ Escrever a minha notícia</a></p>
+</main>
+
+<footer class="rodape">
+  <p>Alvaro Velho — Notícias · feito pelos e para os alunos</p>
+  <p class="rodape-links"><a href="index.html">← Voltar às notícias</a></p>
+</footer>
+
+</body>
+</html>

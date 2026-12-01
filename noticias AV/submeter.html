@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14213d">
+<title>Escrever Notícia — Alvaro Velho</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca"><img src="assets/logo.png" alt="" class="logo"><h1><a href="index.html" style="text-decoration:none;color:inherit;">Alvaro Velho — Notícias</a></h1></div>
+  <nav><a href="guia-noticia.html">Guia</a><a href="painel.html">O meu painel</a><a href="sugestoes.html">Sugestões</a></nav>
+</header>
+
+<main>
+  <h2>Escrever notícia</h2>
+  <p>A tua notícia fica pendente até um admin a rever.</p>
+  <p style="background:#fdf1b8;border-left:5px solid #f5c518;color:#14213d;padding:.7rem 1rem;border-radius:0 8px 8px 0;">Primeira notícia? <a href="guia-noticia.html" style="color:inherit;font-weight:700;">Lê o guia antes de escrever</a>: estrutura, fotos, regras e checklist.</p>
+  <div id="aviso"></div>
+  <form id="form-noticia">
+    <label>Título
+      <input type="text" id="titulo" required maxlength="120">
+    </label>
+    <label>Texto
+      <textarea id="corpo" required></textarea>
+    </label>
+    <label>Imagem (opcional)
+      <input type="file" id="imagem" accept="image/*">
+    </label>
+    <label>Descrição da imagem (para quem não a consegue ver)
+      <input type="text" id="imagem-alt" maxlength="200" placeholder="Ex.: Alunos a jogar futebol no recreio">
+    </label>
+    <img id="previa" alt="" style="display:none;max-width:240px;margin:8px 0;border-radius:8px">
+    <button type="submit">Submeter para revisão</button>
+  </form>
+</main>
+
+<script type="module" src="pagina-submeter.js"></script>
+
+<footer class="rodape">
+  <p>Alvaro Velho — Notícias · feito pelos e para os alunos</p>
+</footer>
+
+</body>
+</html>

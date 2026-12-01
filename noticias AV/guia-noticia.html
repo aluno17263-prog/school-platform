@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14213d">
+<title>Como escrever uma notícia — Alvaro Velho</title>
+<meta name="description" content="Guia para os alunos escreverem e enviarem uma notícia para o jornal da escola Álvaro Velho.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .guia{
+    --azul:#14213d; --azul-fundo:#0d1730; --laranja:#e8590c; --laranja-forte:#c8400a;
+    --pessego:#fcd5b5; --linha:#dfe3ec; --suave:#4f5870; --fundo-suave:#f4f6fb;
+    --titulo:'Fraunces',Georgia,serif;
+    --texto:'Inter','Segoe UI',system-ui,Arial,sans-serif;
+    max-width:810px; margin:0 auto; padding:2.2rem 1.25rem 3.5rem;
+    color:var(--azul); font-family:var(--texto); font-size:1.03rem; line-height:1.7; text-align:left;
+  }
+  .guia *,.guia *::before,.guia *::after{box-sizing:border-box}
+  .guia a{color:inherit}
+  .guia :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
+  .guia h1,.guia h2,.guia h3,.guia h4{margin:0}
+  .guia p{margin:.5rem 0 1rem}
+  .guia ul,.guia ol{margin:.5rem 0 1rem;padding-left:1.3rem}
+  .guia li{margin:.4rem 0}
+
+  /* Etiqueta laranja, igual à "Comunidade escolar" do site */
+  .guia .etiqueta{display:inline-block;background:var(--laranja-forte);color:#fff;font-family:var(--texto);font-weight:800;font-size:.8rem;letter-spacing:.01em;text-transform:uppercase;padding:.25rem .8rem;border-radius:999px;margin:0 0 .9rem}
+
+  /* Abertura: cartão azul escuro com o logo, como a imagem de destaque do site */
+  .guia .abertura{display:flex;align-items:center;gap:1.6rem;background:var(--azul-fundo);border-radius:14px;border-bottom:6px solid var(--laranja);padding:2rem 2rem;box-shadow:0 10px 28px rgba(20,33,61,.22)}
+  .guia .abertura img{width:104px;height:104px;border-radius:22px;background:#fff;padding:6px;flex:none;object-fit:contain}
+  .guia .abertura h1{font-family:var(--titulo);font-weight:800;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.12;color:var(--pessego);margin:0 0 .5rem}
+  .guia .abertura p{color:#dfe5f3;margin:0;font-size:1.05rem}
+  @media (max-width:600px){.guia .abertura{flex-direction:column;align-items:flex-start;padding:1.6rem 1.3rem}.guia .abertura img{width:80px;height:80px}}
+
+  /* Atalhos: botões como os filtros "Todas / Oficiais / Alunos" */
+  .guia .atalhos{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 1.8rem}
+  .guia .atalhos a{font-family:var(--texto);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--azul);background:#fff;border:2px solid var(--azul);border-radius:8px;padding:.45rem .95rem}
+  .guia .atalhos a:hover,.guia .atalhos a:focus-visible{background:var(--azul);color:#fff}
+
+  /* Cartões, como as notícias do site */
+  .guia .cartao{background:#fff;border-radius:14px;box-shadow:0 6px 22px rgba(20,33,61,.12);padding:1.9rem 2rem;margin:0 0 1.5rem;scroll-margin-top:1rem}
+  .guia .cartao h2{font-family:var(--titulo);font-weight:800;font-size:1.75rem;line-height:1.2;margin:0 0 .5rem;color:var(--azul)}
+  .guia .cartao h3{font-family:var(--texto);font-weight:700;font-size:1.05rem;margin:1.3rem 0 .1rem;color:var(--azul)}
+  .guia .cartao.escuro{background:var(--azul-fundo);color:#e6ebf6;border-bottom:6px solid var(--laranja)}
+  .guia .cartao.escuro h2,.guia .cartao.escuro h3{color:var(--pessego)}
+  @media (max-width:600px){.guia .cartao{padding:1.5rem 1.25rem}}
+
+  /* Passos */
+  .guia .passos{list-style:none;counter-reset:p;padding:0;margin:1rem 0 .5rem}
+  .guia .passos li{counter-increment:p;display:flex;gap:1rem;align-items:baseline;margin:0;padding:.7rem 0;border-top:1px solid rgba(255,255,255,.14)}
+  .guia .passos li:first-child{border-top:0}
+  .guia .passos li::before{content:counter(p);font-family:var(--titulo);font-weight:800;font-size:1.7rem;line-height:1;color:var(--laranja);flex:none;width:1.4rem}
+
+  .guia .aviso{background:rgba(255,255,255,.08);border-radius:10px;padding:.8rem 1rem;margin:1rem 0 0}
+  .guia .aviso p{margin:0}
+
+  /* Exemplo: uma notícia como as do site */
+  .guia .noticia-exemplo{background:var(--fundo-suave);border-radius:12px;padding:1.4rem 1.5rem;margin:1rem 0 0}
+  .guia .noticia-exemplo h3{font-family:var(--titulo);font-weight:800;font-size:1.45rem;line-height:1.25;margin:0 0 .6rem}
+  .guia .noticia-exemplo p{margin:.5rem 0}
+  .guia .zona{cursor:pointer;border-radius:4px;padding:.05rem .15rem;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:left;display:inline;width:auto;box-shadow:none}
+  .guia .zona:hover,.guia .zona[aria-pressed="true"]{background:#fde0cc;box-shadow:0 0 0 3px #fde0cc}
+  .guia .explica{margin-top:.9rem;padding:.8rem 1rem;background:#fff;border-left:5px solid var(--laranja);border-radius:0 8px 8px 0;font-size:.97rem;min-height:3.6rem}
+
+  .guia .duas{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  @media (max-width:700px){.guia .duas{grid-template-columns:1fr;gap:0}}
+  .guia .duas .cartao{margin-bottom:1.5rem}
+
+  /* Checklist */
+  .guia .check{list-style:none;padding:0;margin:.8rem 0}
+  .guia .check li{margin:.45rem 0;border:2px solid var(--linha);border-radius:10px}
+  .guia .check label{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem .9rem;cursor:pointer;margin:0;font-weight:500}
+  .guia .check input{margin:.3rem 0 0;width:1.15rem;height:1.15rem;accent-color:var(--azul);flex:none;padding:0}
+  .guia .check li:has(input:checked){border-color:var(--azul);background:var(--fundo-suave)}
+  .guia .check input:checked + span{color:var(--suave)}
+  .guia .contagem{font-weight:700;margin:.8rem 0 1.2rem}
+
+  .guia .botao{display:inline-block;font-family:var(--texto);font-weight:700;font-size:1rem;background:var(--azul);color:#fff;text-decoration:none;padding:.75rem 1.4rem;border-radius:8px;border:2px solid var(--azul);width:auto;margin:0}
+  .guia .botao:hover{background:#fff;color:var(--azul)}
+  .guia .escuro .botao,.guia .final .botao{background:var(--laranja-forte);border-color:var(--laranja-forte);color:#fff}
+  .guia .escuro .botao:hover,.guia .final .botao:hover{background:#fff;color:var(--azul);border-color:#fff}
+
+  .guia details{border-top:1px solid var(--linha)}
+  .guia details:last-of-type{border-bottom:1px solid var(--linha)}
+  .guia summary{cursor:pointer;font-weight:700;padding:.85rem 0}
+  .guia details[open] summary{color:var(--laranja-forte)}
+  .guia details p{margin:0 0 1rem}
+
+  .guia .final{background:var(--azul-fundo);border-radius:14px;border-bottom:6px solid var(--laranja);padding:2rem;color:#e6ebf6;box-shadow:0 10px 28px rgba(20,33,61,.22)}
+  .guia .final h2{font-family:var(--titulo);font-weight:800;font-size:1.6rem;color:var(--pessego);margin:0 0 .4rem}
+  .guia .final p{margin:0 0 1.1rem}
+
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca"><img src="assets/logo.png" alt="" class="logo"><h1><a href="index.html" style="text-decoration:none;color:inherit;">Alvaro Velho — Notícias</a></h1></div>
+  <nav><a href="submeter.html">Escrever notícia</a><a href="painel.html">O meu painel</a><a href="sugestoes.html">Sugestões</a></nav>
+</header>
+
+<div class="guia">
+
+  <div class="abertura">
+    <img src="favicon-512.png" alt="Logo AV News">
+    <div>
+      <span class="etiqueta">Guia para alunos</span>
+      <h1>Como escrever uma notícia</h1>
+      <p>O caminho da tua notícia até ao site, como a organizar e o que confirmar antes de enviar.</p>
+    </div>
+  </div>
+
+  <nav class="atalhos" aria-label="Neste guia">
+    <a href="#caminho">O caminho</a>
+    <a href="#estrutura">Como organizar</a>
+    <a href="#exemplo">Exemplo</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#regras">Regras</a>
+    <a href="#antes-de-enviar">Antes de enviar</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+
+  <section class="cartao escuro" id="caminho">
+    <h2>O caminho da tua notícia</h2>
+    <p>A notícia não aparece logo no site. Primeiro é revista por um administrador.</p>
+    <ol class="passos">
+      <li><span>Entras com o email da escola (alvarovelho.org ou alvarovelho.net).</span></li>
+      <li><span>Escreves a notícia e escolhes uma foto da galeria do teu telemóvel ou computador.</span></li>
+      <li><span>Um administrador lê o texto e pode pedir correções.</span></li>
+      <li><span>Se estiver tudo bem, a notícia é publicada e fica no ar durante 90 dias.</span></li>
+      <li><span>Quando faltarem 15 dias, podes renová-la se ainda for atual.</span></li>
+    </ol>
+    <div class="aviso"><p>As notícias oficiais da escola têm uma secção própria. O que escreves tu aparece na secção dos alunos.</p></div>
+  </section>
+
+  <section class="cartao" id="estrutura">
+    <h2>Como organizar o texto</h2>
+    <p>Começa pelo mais importante. Quem só ler o início deve ficar a saber o essencial.</p>
+
+    <h3>Título</h3>
+    <p>Diz o assunto numa linha. “Evento na escola” não diz nada; “Turma do 9.º B vende bolos para ajudar o Banco Alimentar” diz tudo.</p>
+
+    <h3>Primeiro parágrafo</h3>
+    <p>Responde a cinco perguntas: quem, o quê, quando, onde e porquê. Duas ou três frases chegam.</p>
+
+    <h3>Resto do texto</h3>
+    <p>Acrescenta os pormenores, do mais importante para o menos importante. Parágrafos curtos, com uma ideia cada. Se alguém te contou algo, podes citá-lo e dizer quem foi.</p>
+
+    <h3>Final</h3>
+    <p>Diz o que vem a seguir: uma data, um convite ou o resultado.</p>
+  </section>
+
+  <section class="cartao" id="exemplo">
+    <h2>Um exemplo</h2>
+    <p>Clica numa parte do texto para ver o que ela faz. A notícia é inventada.</p>
+    <div class="noticia-exemplo">
+      <span class="etiqueta">Alunos</span>
+      <h3><button class="zona" type="button" data-z="titulo" aria-pressed="false">Turma do 9.º B vende bolos para ajudar o Banco Alimentar</button></h3>
+      <p><button class="zona" type="button" data-z="lead" aria-pressed="false">Os alunos do 9.º B organizaram, na sexta-feira, uma venda de bolos no recreio da escola para recolher fundos para o Banco Alimentar. Participaram 25 alunos e o objetivo é chegar aos 200 euros.</button></p>
+      <p><button class="zona" type="button" data-z="corpo" aria-pressed="false">Os bolos foram feitos em casa pelos próprios alunos e vendidos durante o intervalo grande. Segundo a delegada de turma, a ideia surgiu numa aula de Cidadania. “Queríamos fazer algo que ajudasse mesmo alguém”, contou.</button></p>
+      <p><button class="zona" type="button" data-z="fecho" aria-pressed="false">A venda repete-se na próxima sexta-feira, à mesma hora, e o valor final será divulgado aqui no site.</button></p>
+      <div class="explica" id="explica" aria-live="polite">Escolhe uma parte do texto.</div>
+    </div>
+  </section>
+
+  <div class="duas">
+    <section class="cartao" id="fotos">
+      <h2>Fotos</h2>
+      <p>Escolhes a foto diretamente da galeria do teu dispositivo, sem links.</p>
+      <ul>
+        <li>Usa fotos tiradas por ti, ou por alguém que te deu autorização.</li>
+        <li>Escolhe uma foto nítida e que mostre o que a notícia conta.</li>
+        <li>Não uses imagens da internet.</li>
+        <li>Se aparecerem colegas, pergunta-lhes se podem aparecer.</li>
+        <li>Na descrição, escreve o que a foto mostra, para quem não a consegue ver.</li>
+      </ul>
+    </section>
+
+    <section class="cartao escuro" id="regras">
+      <h2>Regras</h2>
+      <ul>
+        <li>Escreve só o que é verdade. Confirma nomes, datas, horas e números.</li>
+        <li>Escreve com as tuas palavras. Não copies de outros sites.</li>
+        <li>Sem insultos, boatos ou ataques a pessoas.</li>
+        <li>Não ponhas dados pessoais: moradas, telefones ou emails.</li>
+        <li>Uma notícia conta o que aconteceu. A tua opinião não entra no texto.</li>
+        <li>O assunto tem de ter a ver com a escola.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="cartao" id="antes-de-enviar">
+    <h2>Antes de enviar</h2>
+    <p>Passa por esta lista.</p>
+    <ul class="check" id="lista">
+      <li><label><input type="checkbox"><span>O título diz do que trata a notícia</span></label></li>
+      <li><label><input type="checkbox"><span>O primeiro parágrafo responde a quem, o quê, quando, onde e porquê</span></label></li>
+      <li><label><input type="checkbox"><span>Confirmei nomes, datas, horas e números</span></label></li>
+      <li><label><input type="checkbox"><span>Não há insultos, boatos nem dados pessoais</span></label></li>
+      <li><label><input type="checkbox"><span>A foto é minha, ou autorizada, e tem a ver com a notícia</span></label></li>
+      <li><label><input type="checkbox"><span>Li tudo outra vez e corrigi os erros</span></label></li>
+    </ul>
+    <p class="contagem" id="contagem" aria-live="polite">0 de 6</p>
+  </section>
+
+  <section class="cartao" id="duvidas">
+    <h2>Dúvidas</h2>
+    <details>
+      <summary>Quanto tempo demora até ser publicada?</summary>
+      <p>Depende de quando um administrador a puder rever. Até lá, fica pendente.</p>
+    </details>
+    <details>
+      <summary>Podem pedir-me para mudar o texto?</summary>
+      <p>Sim. Os administradores podem pedir correções antes de publicar.</p>
+    </details>
+    <details>
+      <summary>Porque deixou de aparecer a minha notícia?</summary>
+      <p>As notícias ficam no ar 90 dias. Os administradores também podem retirar notícias já publicadas, por exemplo se tiverem informação errada.</p>
+    </details>
+    <details>
+      <summary>Posso prolongar o tempo?</summary>
+      <p>Sim. Quando faltarem 15 dias, a notícia pode ser renovada.</p>
+    </details>
+    <details>
+      <summary>Não consigo entrar ou registar-me</summary>
+      <p>Confirma que usas o email da escola (alvarovelho.org ou alvarovelho.net). Se continuar sem funcionar, fala com um professor ou com um administrador do site.</p>
+    </details>
+  </section>
+
+  <div class="final">
+    <h2>Pronto para escrever?</h2>
+    <p>Escolhe um assunto que conheças bem e conta-o a pensar em quem vai ler.</p>
+    <a class="botao" href="submeter.html">Escrever a minha notícia</a>
+  </div>
+
+</div>
+
+<footer class="rodape">
+  <p>Alvaro Velho — Notícias · feito pelos e para os alunos</p>
+</footer>
+
+<script>
+(function(){
+  var textos = {
+    titulo: "<strong>Título:</strong> diz quem, o quê e porquê numa linha.",
+    lead: "<strong>Primeiro parágrafo:</strong> responde às cinco perguntas. Quem: o 9.º B. O quê: uma venda de bolos. Quando: sexta-feira. Onde: no recreio. Porquê: para ajudar o Banco Alimentar.",
+    corpo: "<strong>Resto do texto:</strong> acrescenta pormenores e uma citação de quem participou.",
+    fecho: "<strong>Final:</strong> diz o que vem a seguir, para o leitor saber quando voltar."
+  };
+  var caixa = document.getElementById('explica');
+  var zonas = document.querySelectorAll('.zona');
+  zonas.forEach(function(z){
+    z.addEventListener('click', function(){
+      zonas.forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      z.setAttribute('aria-pressed','true');
+      caixa.innerHTML = textos[z.dataset.z];
+    });
+  });
+
+  var caixas = document.querySelectorAll('#lista input');
+  var contagem = document.getElementById('contagem');
+  function atualizar(){
+    var n = 0;
+    caixas.forEach(function(c){ if(c.checked) n++; });
+    contagem.textContent = n === caixas.length ? 'Tudo confirmado. Podes enviar.' : n + ' de ' + caixas.length;
+  }
+  caixas.forEach(function(c){ c.addEventListener('change', atualizar); });
+})();
+</script>
+</body>
+</html>

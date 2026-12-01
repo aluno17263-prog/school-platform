@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Alvaro Velho Notícias</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca"><img src="assets/logo.png" alt="" class="logo"><h1><a href="index.html" style="text-decoration:none;color:inherit;">Alvaro Velho — Notícias</a></h1></div>
+  <nav><a href="index.html">Ver site</a></nav>
+</header>
+
+<main>
+  <section>
+    <h2>Publicar notícia oficial</h2>
+    <div id="aviso-oficial"></div>
+    <form id="form-oficial">
+      <label>Título
+        <input type="text" id="of-titulo" required maxlength="120">
+      </label>
+      <label>Texto
+        <textarea id="of-corpo" required></textarea>
+      </label>
+      <label>Imagem (opcional)
+        <input type="file" id="of-imagem" accept="image/*">
+      </label>
+      <img id="of-previa" alt="" style="display:none;max-width:240px;margin:8px 0;border-radius:8px">
+      <button type="submit">Publicar já</button>
+    </form>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>Notícias de alunos pendentes</h2>
+    <div id="pendentes"><p class="vazio">A carregar…</p></div>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>A expirar em breve (≤15 dias)</h2>
+    <div id="expiram"><p class="vazio">A carregar…</p></div>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>Notícias publicadas</h2>
+    <div id="publicadas"><p class="vazio">A carregar…</p></div>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>Sugestões dos alunos</h2>
+    <div id="sugestoes"><p class="vazio">A carregar…</p></div>
+  </section>
+</main>
+
+<script type="module">
+  import { supabase } from './supabase-config.js';
+  import { enviarImagem } from './upload-imagem.js';
+
+  // Escapa texto para não ser executado como HTML
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if(!session){ location.href = 'login.html'; }
+
+  const { data: perfil } = await supabase.from('profiles').select('tipo').eq('id', session.user.id).single();
+  if(perfil?.tipo !== 'admin'){
+    document.body.innerHTML = '<main><p class="aviso erro">Acesso restrito a administradores.</p></main>';
+    throw new Error('sem permissão');
+  }
+
+  // --- Publicar notícia oficial ---
+  document.getElementById('form-oficial').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const aviso = document.getElementById('aviso-oficial');
+    const botao = e.target.querySelector('button[type="submit"]');
+    botao.disabled = true;
+    let imagem_url = null;
+    try {
+      const f = document.getElementById('of-imagem').files[0];
+      if(f) imagem_url = await enviarImagem(supabase, f);
+    } catch(err){
+      aviso.innerHTML = `<p class="aviso erro">Erro na imagem: ${esc(err.message)}</p>`;
+      botao.disabled = false;
+      return;
+    }
+    const { error } = await supabase.from('noticias').insert({
+      autor_id: session.user.id,
+      titulo: document.getElementById('of-titulo').value.trim(),
+      corpo: document.getElementById('of-corpo').value.trim(),
+      imagem_url,
+      tipo: 'oficial',
+      estado: 'publicado',
+      publicado_em: new Date().toISOString(),
+      expira_em: new Date(Date.now() + 90*24*60*60*1000).toISOString()
+    });
+    botao.disabled = false;
+    if(error){
+      aviso.innerHTML = `<p class="aviso erro">${esc(error.message)}</p>`;
+      return;
+    }
+    aviso.innerHTML = `<p class="aviso ok">Publicado!</p>`;
+    document.getElementById('form-oficial').reset();
+    document.getElementById('of-previa').style.display = 'none';
+    carregarPublicadas();
+  });
+
+  // Pré-visualização da imagem escolhida
+  document.getElementById('of-imagem').addEventListener('change', (e) => {
+    const previa = document.getElementById('of-previa');
+    const f = e.target.files[0];
+    if(f){ previa.src = URL.createObjectURL(f); previa.style.display = 'block'; }
+    else { previa.style.display = 'none'; }
+  });
+
+  // --- Listar e moderar pendentes ---
+  async function carregarPendentes(){
+    const div = document.getElementById('pendentes');
+    const { data, error } = await supabase
+      .from('noticias')
+      .select('id, titulo, corpo, imagem_url, criado_em, profiles(nome)')
+      .eq('estado', 'pendente')
+      .order('criado_em', { ascending: true });
+
+    if(error){ div.innerHTML = `<p class="aviso erro">${error.message}</p>`; return; }
+    if(!data.length){ div.innerHTML = `<p class="vazio">Sem notícias pendentes.</p>`; return; }
+
+    div.innerHTML = data.map(n => `
+      <article class="cartao" data-id="${n.id}">
+        <h3>${esc(n.titulo)}</h3>
+        <div class="meta">${esc(n.profiles?.nome ?? 'Aluno')} · ${new Date(n.criado_em).toLocaleDateString('pt-PT')}</div>
+        ${n.imagem_url ? `<img src="${esc(n.imagem_url)}" alt="" style="max-width:240px;display:block;margin:8px 0;border-radius:8px">` : ''}
+        <p>${esc(n.corpo).replace(/\n/g,'<br>')}</p>
+        <button class="aprovar">Aprovar</button>
+        <button class="perigo rejeitar">Rejeitar</button>
+      </article>
+    `).join('');
+
+    div.querySelectorAll('.aprovar').forEach(btn => btn.onclick = async () => {
+      const id = btn.closest('article').dataset.id;
+      await supabase.from('noticias').update({
+        estado: 'publicado',
+        publicado_em: new Date().toISOString(),
+        expira_em: new Date(Date.now() + 90*24*60*60*1000).toISOString()
+      }).eq('id', id);
+      carregarPendentes();
+      carregarPublicadas();
+    });
+    div.querySelectorAll('.rejeitar').forEach(btn => btn.onclick = async () => {
+      const id = btn.closest('article').dataset.id;
+      const motivo = prompt('Motivo da rejeição (opcional):') || null;
+      await supabase.from('noticias').update({ estado: 'rejeitado', motivo_rejeicao: motivo }).eq('id', id);
+      carregarPendentes();
+    });
+  }
+
+  carregarPendentes();
+
+  // --- Notícias publicadas (despublicar) + a expirar em breve (renovar) ---
+  async function carregarPublicadas(){
+    const divPub = document.getElementById('publicadas');
+    const divExp = document.getElementById('expiram');
+    const { data, error } = await supabase
+      .from('noticias')
+      .select('id, titulo, corpo, imagem_url, tipo, publicado_em, expira_em, profiles(nome)')
+      .eq('estado', 'publicado')
+      .order('publicado_em', { ascending: false });
+
+    if(error){ divPub.innerHTML = divExp.innerHTML = `<p class="aviso erro">${error.message}</p>`; return; }
+
+    const agora = Date.now();
+    const quinzeDias = 15*24*60*60*1000;
+
+    const expiram = data.filter(n => n.expira_em && (new Date(n.expira_em).getTime() - agora) <= quinzeDias && (new Date(n.expira_em).getTime() - agora) > 0);
+    const ativas = data.filter(n => !n.expira_em || new Date(n.expira_em).getTime() > agora);
+
+    divExp.innerHTML = expiram.length ? expiram.map(n => `
+      <article class="cartao" data-id="${n.id}">
+        <span class="etiqueta pendente">Expira em ${Math.ceil((new Date(n.expira_em).getTime()-agora)/(24*60*60*1000))} dias</span>
+        <h3>${esc(n.titulo)}</h3>
+        <div class="meta">${esc(n.profiles?.nome ?? 'Escola')} · válida até ${new Date(n.expira_em).toLocaleDateString('pt-PT')}</div>
+        <button class="renovar">Renovar +90 dias</button>
+      </article>
+    `).join('') : '<p class="vazio">Nenhuma notícia a expirar em breve.</p>';
+
+    divExp.querySelectorAll('.renovar').forEach(btn => btn.onclick = async () => {
+      const id = btn.closest('article').dataset.id;
+      await supabase.from('noticias').update({
+        expira_em: new Date(Date.now() + 90*24*60*60*1000).toISOString()
+      }).eq('id', id);
+      carregarPublicadas();
+    });
+
+    divPub.innerHTML = ativas.length ? ativas.map(n => `
+      <article class="cartao" data-id="${n.id}">
+        <span class="etiqueta ${n.tipo}">${n.tipo === 'oficial' ? 'Oficial' : 'Aluno'}</span>
+        <h3>${esc(n.titulo)}</h3>
+        <div class="meta">${esc(n.profiles?.nome ?? 'Escola')} · ${n.expira_em ? 'válida até ' + new Date(n.expira_em).toLocaleDateString('pt-PT') : 'sem prazo'}</div>
+        <button class="editar secundario">Editar</button>
+        <button class="perigo despublicar">Despublicar</button>
+      </article>
+    `).join('') : '<p class="vazio">Sem notícias publicadas.</p>';
+
+    divPub.querySelectorAll('.editar').forEach(btn => btn.onclick = () => {
+      const art = btn.closest('article');
+      const n = ativas.find(x => x.id === art.dataset.id);
+      art.innerHTML = `
+        <h3>Editar notícia</h3>
+        <form class="form-edicao">
+        <label>Título
+          <input type="text" class="ed-titulo" maxlength="120" value="${esc(n.titulo)}">
+        </label>
+        <label>Texto
+          <textarea class="ed-corpo">${esc(n.corpo)}</textarea>
+        </label>
+        ${n.imagem_url ? `<img src="${esc(n.imagem_url)}" alt="" style="max-width:240px;display:block;margin:8px 0;border-radius:8px">
+        <label><input type="checkbox" class="ed-remover"> Remover imagem</label>` : ''}
+        <label>${n.imagem_url ? 'Trocar imagem' : 'Adicionar imagem'}
+          <input type="file" class="ed-ficheiro" accept="image/*">
+        </label>
+        <div class="ed-aviso"></div>
+        <button class="ed-guardar">Guardar alterações</button>
+        <button class="secundario ed-cancelar">Cancelar</button>
+        </form>
+      `;
+      const aviso = art.querySelector('.ed-aviso');
+      art.querySelector('.form-edicao').addEventListener('submit', (e) => e.preventDefault());
+
+      art.querySelector('.ed-cancelar').onclick = (e) => { e.preventDefault(); carregarPublicadas(); };
+
+      art.querySelector('.ed-guardar').onclick = async (e) => {
+        e.preventDefault();
+        const botao = e.currentTarget;
+        const titulo = art.querySelector('.ed-titulo').value.trim();
+        const corpo = art.querySelector('.ed-corpo').value.trim();
+        if(!titulo || !corpo){
+          aviso.innerHTML = '<p class="aviso erro">O título e o texto não podem ficar vazios.</p>';
+          return;
+        }
+        botao.disabled = true;
+        let imagem_url = n.imagem_url;
+        try {
+          const f = art.querySelector('.ed-ficheiro').files[0];
+          if(f) imagem_url = await enviarImagem(supabase, f);
+          else if(art.querySelector('.ed-remover')?.checked) imagem_url = null;
+        } catch(err){
+          aviso.innerHTML = `<p class="aviso erro">Erro na imagem: ${esc(err.message)}</p>`;
+          botao.disabled = false;
+          return;
+        }
+        const { error } = await supabase.from('noticias').update({ titulo, corpo, imagem_url }).eq('id', n.id);
+        if(error){
+          aviso.innerHTML = `<p class="aviso erro">${esc(error.message)}</p>`;
+          botao.disabled = false;
+          return;
+        }
+        carregarPublicadas();
+      };
+    });
+
+    divPub.querySelectorAll('.despublicar').forEach(btn => btn.onclick = async () => {
+      if(!confirm('Tens a certeza que queres retirar esta notícia do site?')) return;
+      const id = btn.closest('article').dataset.id;
+      await supabase.from('noticias').update({ estado: 'rejeitado', motivo_rejeicao: 'Retirada pelo admin' }).eq('id', id);
+      carregarPublicadas();
+    });
+  }
+
+  carregarPublicadas();
+
+  // --- Sugestões dos alunos ---
+  async function carregarSugestoes(){
+    const div = document.getElementById('sugestoes');
+    const { data, error } = await supabase
+      .from('sugestoes')
+      .select('id, texto, lida, criado_em, profiles(nome)')
+      .order('criado_em', { ascending: false });
+
+    if(error){ div.innerHTML = `<p class="aviso erro">${error.message}</p>`; return; }
+    if(!data.length){ div.innerHTML = `<p class="vazio">Ainda não há sugestões.</p>`; return; }
+
+    div.innerHTML = data.map(s => `
+      <article class="cartao" data-id="${s.id}">
+        <span class="etiqueta ${s.lida ? 'publicado' : 'pendente'}">${s.lida ? 'Lida' : 'Por ler'}</span>
+        <div class="meta">${esc(s.profiles?.nome ?? 'Aluno')} · ${new Date(s.criado_em).toLocaleDateString('pt-PT')}</div>
+        <p>${esc(s.texto).replace(/\n/g,'<br>')}</p>
+        ${!s.lida ? '<button class="marcar-lida secundario">Marcar como lida</button>' : ''}
+      </article>
+    `).join('');
+
+    div.querySelectorAll('.marcar-lida').forEach(btn => btn.onclick = async () => {
+      const id = btn.closest('article').dataset.id;
+      await supabase.from('sugestoes').update({ lida: true }).eq('id', id);
+      carregarSugestoes();
+    });
+  }
+
+  carregarSugestoes();
+</script>
+
+<footer class="rodape">
+  <p>Alvaro Velho — Notícias · feito pelos e para os alunos</p>
+</footer>
+
+</body>
+</html>

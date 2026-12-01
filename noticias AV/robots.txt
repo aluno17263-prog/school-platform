@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /painel.html
+Disallow: /nova-password.html
+Sitemap: https://noticias-alvaro-velho.netlify.app/sitemap.xml

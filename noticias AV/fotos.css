@@ -1,0 +1,26 @@
+/* Fotos das notícias: mostrar sempre inteiras, sem cortar */
+
+/* Cartões (grelha da página inicial) */
+.cartao-img{
+  height:auto;
+  max-height:420px;
+  object-fit:contain;
+  background:#f1ede2;
+}
+.grelha .cartao:hover img{ transform:none; }
+
+/* Notícia em destaque com foto */
+.destaque.com-imagem{
+  display:block;
+  min-height:0;
+  background:var(--tinta);
+}
+.destaque.com-imagem::before{ display:none; }
+.destaque-img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:520px;
+  object-fit:contain;
+  background:#0e1730;
+}

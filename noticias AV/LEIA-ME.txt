@@ -1,0 +1,30 @@
+BOTÃO PARTILHAR + PRÉ-VISUALIZAÇÃO (capa, título, descrição)
+
+1) Copia para a pasta do site (junto do index.html):
+   - netlify/        (pasta com functions/partilha.js)
+   - netlify.toml    (se já tens um, junta só o bloco [[redirects]] e a linha functions)
+   - partilhar.css
+   - partilhar.js
+
+2) Abre netlify/functions/partilha.js e preenche SUPABASE_URL e
+   SUPABASE_ANON_KEY (estão no teu supabase-config.js).
+   Se a tabela/colunas tiverem outros nomes (noticias, titulo, resumo,
+   imagem_url), muda na linha do fetch.
+
+3) No noticia.html:
+   - no <head>, antes de </head>:
+       <link rel="stylesheet" href="partilhar.css">
+   - onde queres o botão (ex.: por baixo do título):
+       <button id="btn-partilhar" class="btn-partilhar" type="button">🔗 Partilhar</button>
+   - antes de </body>:
+       <script src="partilhar.js" defer></script>
+
+4) Publica no Netlify (a pasta tem de incluir netlify/ e netlify.toml).
+   Se o Netlify Drop não ativar a função, publica por Git ou Netlify CLI.
+
+5) Testa: https://noticias-alvaro-velho.netlify.app/n/ID_DA_NOTICIA
+   e no Facebook Sharing Debugger. O WhatsApp guarda cache: testa com
+   uma notícia nova.
+
+Requisitos: imagem_url público (bucket "noticias" público) e RLS do
+Supabase a permitir ler notícias publicadas.

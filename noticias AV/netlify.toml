@@ -1,0 +1,8 @@
+[build]
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/n/*"
+  to = "/.netlify/functions/partilha?id=:splat"
+  status = 200
+  force = true

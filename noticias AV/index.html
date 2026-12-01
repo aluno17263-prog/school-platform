@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14213d">
+<title>Notícias Álvaro Velho – Jornal dos alunos da escola</title>
+<meta name="description" content="Notícias Álvaro Velho: o site de notícias da escola, com notícias oficiais e artigos escritos pelos alunos.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://noticias-alvaro-velho.netlify.app/">
+
+<!-- Partilha (WhatsApp, Facebook, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Notícias Álvaro Velho">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Notícias Álvaro Velho – Jornal dos alunos da escola">
+<meta property="og:description" content="O site de notícias da escola, com notícias oficiais e artigos escritos pelos alunos.">
+<meta property="og:url" content="https://noticias-alvaro-velho.netlify.app/">
+<meta property="og:image" content="https://noticias-alvaro-velho.netlify.app/assets/escola.jpg">
+<meta property="og:image:alt" content="Escola Álvaro Velho">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Notícias Álvaro Velho",
+  "alternateName": ["Alvaro Velho News", "AV News"],
+  "url": "https://noticias-alvaro-velho.netlify.app/",
+  "inLanguage": "pt-PT"
+}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "Notícias Álvaro Velho",
+  "url": "https://noticias-alvaro-velho.netlify.app/",
+  "logo": "https://noticias-alvaro-velho.netlify.app/assets/logo.png"
+}</script>
+
+<!-- Carregamento mais rápido -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/escola.jpg" fetchpriority="high">
+
+<script src="tema.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fotos.css">
+<style>
+/* ===== Podcasts (parte do site aberta pelo menu) ===== */
+#vista-podcasts{max-width:810px;margin:1.5rem auto 3rem;padding:0 1rem}
+#vista-podcasts[hidden]{display:none}
+.pc-voltar{background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:.3rem 0;margin-bottom:.5rem;text-decoration:underline}
+#vista-podcasts h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.9rem,5vw,2.6rem);margin:.2rem 0 1rem;color:inherit}
+#vista-podcasts h3{font-family:"Fraunces",Georgia,serif;font-size:1.3rem;margin:0 0 1rem;color:inherit}
+.pc-player{background:#0c1633;border-radius:14px;overflow:hidden;aspect-ratio:16/9;width:100%;position:relative;box-shadow:0 6px 20px rgba(20,34,74,.25)}
+.pc-player iframe,.pc-player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.pc-atual{margin:1rem 0 2rem}
+.pc-atual h3{font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 .2rem}
+.pc-meta{opacity:.7;font-size:.9rem;margin:0 0 .5rem}
+.pc-desc{margin:0;max-width:70ch}
+.pc-grelha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.pc-card{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:#fff;color:#14213d;border:2px solid #e2ddd5;border-radius:12px;overflow:hidden;transition:border-color .15s}
+.pc-card:hover,.pc-card[aria-current="true"]{border-color:#e4571b}
+.pc-card:focus-visible{outline:3px solid #e4571b;outline-offset:3px}
+.pc-capa{aspect-ratio:16/9;background:#14213d center/cover no-repeat;position:relative}
+.pc-capa::after{content:"▶";position:absolute;right:.6rem;bottom:.6rem;width:2.2rem;height:2.2rem;border-radius:50%;background:#e4571b;color:#fff;display:grid;place-items:center;font-size:.9rem}
+.pc-card[aria-current="true"] .pc-capa::after{content:"A reproduzir";width:auto;height:auto;border-radius:6px;padding:.25rem .55rem;font-weight:700;font-size:.75rem}
+.pc-info{padding:.7rem .9rem .9rem}
+.pc-info strong{display:block;line-height:1.3}
+.pc-info span{color:#5d6682;font-size:.85rem}
+.pc-vazio{border:2px dashed currentColor;opacity:.7;border-radius:12px;padding:1.5rem}
+
+.pc-tipo{display:inline-block;background:#e4571b;color:#fff;font-weight:700;font-size:.78rem;padding:.2rem .6rem;border-radius:999px;margin-bottom:.4rem}
+.pc-capa .pc-tipo{position:absolute;top:.55rem;left:.55rem;margin:0;z-index:1}
+.pc-filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.pc-filtro{font:inherit;font-weight:600;cursor:pointer;padding:.4rem .9rem;border-radius:8px;border:2px solid #14213d;background:transparent;color:inherit}
+.pc-filtro[aria-pressed="true"]{background:#14213d;color:#fff}
+.pc-filtro:focus-visible{outline:3px solid #e4571b;outline-offset:2px}
+
+.pc-login{border:2px solid #14213d;border-radius:12px;padding:1.5rem;text-align:center}
+.pc-login p{margin:0 0 1rem;font-weight:600}
+.pc-login-btn{display:inline-block;background:#e4571b;color:#fff;font-weight:700;padding:.6rem 1.3rem;border-radius:8px;text-decoration:none}
+/* Proteção do conteúdo */
+#vista-podcasts{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#vista-podcasts img,#vista-podcasts video{-webkit-user-drag:none}
+.pc-marca-agua{position:absolute;z-index:3;pointer-events:none;color:rgba(255,255,255,.55);font-weight:800;font-size:clamp(.8rem,2vw,1.1rem);text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap;animation:pcMarca 24s linear infinite}
+@keyframes pcMarca{0%{top:6%;left:5%}25%{top:6%;left:62%}50%{top:78%;left:62%}75%{top:78%;left:5%}100%{top:6%;left:5%}}
+@media (prefers-reduced-motion:reduce){.pc-marca-agua{animation:none;top:6%;left:5%}}
+@media print{#vista-podcasts{display:none!important}}
+
+/* Botão "Podcasts" no menu com fita vermelha na diagonal */
+.nav-podcasts{position:relative;display:inline-block}
+.nav-novo{position:absolute;top:-14px;right:-26px;transform:rotate(-20deg);background:#d91e1e;color:#fff;font-size:.62rem;font-weight:900;letter-spacing:.06em;padding:.12rem .45rem;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+</style>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo">
+  <div class="marca"><img src="assets/logo.png" alt="" class="logo" width="48" height="48"><h1>Notícias Álvaro Velho</h1></div>
+  <nav id="nav" aria-label="Menu principal"></nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <div class="hero">
+    <img src="assets/escola.jpg" alt="Escola Álvaro Velho" fetchpriority="high" decoding="async">
+    <div class="hero-texto">
+      <span class="hero-etiqueta">Comunidade escolar</span>
+      <h2>O que se passa na nossa escola</h2>
+    </div>
+  </div>
+  <div class="filtros" role="search">
+    <input type="search" id="pesquisa" placeholder="Pesquisar notícias…" aria-label="Pesquisar notícias">
+    <div class="abas" role="group" aria-label="Filtrar por tipo de notícia">
+      <button type="button" class="aba ativa" data-tipo="" aria-pressed="true">Todas</button>
+      <button type="button" class="aba" data-tipo="oficial" aria-pressed="false">Oficiais</button>
+      <button type="button" class="aba" data-tipo="aluno" aria-pressed="false">Alunos</button>
+    </div>
+  </div>
+  <noscript><p class="aviso erro">Precisas de ativar o JavaScript para ver as notícias.</p></noscript>
+  <div id="feed" role="region" aria-label="Notícias">
+    <div class="skeleton skeleton-destaque"></div>
+    <div class="grelha">
+      <div class="skeleton skeleton-cartao"></div>
+      <div class="skeleton skeleton-cartao"></div>
+    </div>
+  </div>
+  <section id="vista-podcasts" aria-labelledby="pc-titulo" hidden>
+    <button type="button" class="pc-voltar" id="pcVoltar">← Voltar às notícias</button>
+    <h2 id="pc-titulo" tabindex="-1">Podcasts</h2>
+    <div id="pc-zona">
+      <div class="pc-player" id="pc-player"></div>
+      <div class="pc-atual">
+        <span class="pc-tipo" id="pc-tipo-atual" hidden></span>
+        <h3 id="pc-titulo-atual"></h3>
+        <p class="pc-meta" id="pc-meta-atual"></p>
+        <p class="pc-desc" id="pc-desc-atual"></p>
+      </div>
+      <h3>Todos os vídeos</h3>
+      <div class="pc-filtros" id="pc-filtros" role="group" aria-label="Filtrar por tipo" hidden></div>
+      <ul class="pc-grelha" id="pc-grelha"></ul>
+    </div>
+    <p class="pc-vazio" id="pc-vazio" hidden>Ainda não há episódios. Volta em breve.</p>
+    <div class="pc-login" id="pc-login" hidden>
+      <p>🔒 Os podcasts são só para a comunidade escolar. Inicia sessão para os ver.</p>
+      <a class="pc-login-btn" id="pc-login-link" href="login.html">Iniciar sessão</a>
+    </div>
+  </section>
+</main>
+
+<button class="topo-btn" id="btnTopo" aria-label="Voltar ao topo">↑</button>
+
+<div class="modal-fundo" id="modalFundo" aria-hidden="true">
+  <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <button class="modal-fechar" id="modalFechar" aria-label="Fechar">×</button>
+    <h2 id="modalTitulo">Como funciona o site</h2>
+
+    <div id="vistaPassos">
+      <ol class="passos">
+        <li><span class="passo-num">1</span><span class="passo-texto">Regista-te com o teu <strong>email escolar</strong> (@alvarovelho.net).</span></li>
+        <li><span class="passo-num">2</span><span class="passo-texto">Vai a <strong>"Escrever notícia"</strong> e escreve o que se está a passar.</span></li>
+        <li><span class="passo-num">3</span><span class="passo-texto">Um <strong>admin revê</strong> a tua notícia antes de ir para o ar.</span></li>
+        <li><span class="passo-num">4</span><span class="passo-texto">Depois de aprovada, aparece aqui para <strong>toda a gente ver</strong>.</span></li>
+      </ol>
+      <p class="modal-nota">Também podes deixar sugestões para os admins na secção "Sugestões" do menu.</p>
+      <button type="button" class="secundario btn-video" id="btnVideo">▶ Vídeo explicativo</button>
+      <button id="modalOk">Percebi!</button>
+    </div>
+
+    <div id="vistaVideo" hidden>
+      <video id="videoComoFunciona" controls preload="none" playsinline poster="assets/como-funciona-poster.jpg">
+        <source src="assets/como-funciona.mp4" type="video/mp4">
+        <source src="assets/como-funciona.webm" type="video/webm">
+        O teu navegador não suporta vídeo.
+      </video>
+      <p class="video-erro" id="videoErro" hidden>O vídeo não carregou. <a href="assets/como-funciona.mp4" target="_blank" rel="noopener">Abrir o vídeo diretamente</a></p>
+      <button type="button" class="secundario" id="btnVoltarPassos">← Voltar aos passos</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="rodape">
+  <p>Alvaro Velho — Notícias · feito pelos e para os alunos</p>
+  <div class="rodape-acoes">
+    <button class="como-funciona" id="btnComoFunciona">❓ Como funciona o site</button>
+    <button class="como-funciona" id="btnTema" type="button" aria-pressed="false">🌙 Modo escuro</button>
+    <button class="como-funciona" id="btnPartilhar" type="button">📤 Partilhar</button>
+    <button class="como-funciona" id="btnInstalar" type="button" hidden>📲 Instalar</button>
+  </div>
+  <p class="rodape-links"><a href="guia.html">Guia: como escrever uma boa notícia</a> · <a href="#podcasts">Podcasts</a></p>
+</footer>
+
+<script type="module" src="pagina-index.js"></script>
+<script src="extras.js" defer></script>
+<script src="podcasts-data.js"></script>
+<script type="module">
+/* Podcasts: abre outra parte do site. Os vídeos do Supabase só abrem a quem tem sessão iniciada. */
+const supaPromise = import('./supabase-config.js').then(function (m) { return m.supabase; }).catch(function (e) { console.warn('Supabase não carregou', e); return null; });
+
+(function () {
+  var vista = document.getElementById('vista-podcasts');
+  var main = document.getElementById('conteudo');
+  var nav = document.getElementById('nav');
+  var player = document.getElementById('pc-player');
+  var grelha = document.getElementById('pc-grelha');
+  var zona = document.getElementById('pc-zona');
+  var avisoLogin = document.getElementById('pc-login');
+  var avisoVazio = document.getElementById('pc-vazio');
+  var eps = (typeof EPISODIOS !== 'undefined' && EPISODIOS.length) ? EPISODIOS : [];
+  var BUCKET = 'podcasts';
+  var sessao = null;
+  var urls = {};
+  var tipoFiltro = 0;
+
+  function idYoutube(url) {
+    var m = (url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    return m ? m[1] : '';
+  }
+  function capaDe(ep) {
+    var id = idYoutube(ep.youtube);
+    if (id) return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+    if (ep.capa && urls[ep.capa]) return urls[ep.capa];
+    return '';
+  }
+  function linkLogin() {
+    var a = nav && nav.querySelector('a[href*="login"], a[href*="entrar"], a[href*="registo"], a[href*="registar"]');
+    return a ? a.getAttribute('href') : 'login.html';
+  }
+
+  async function obterSessao() {
+    var supabase = await supaPromise;
+    if (!supabase) return null;
+    try { var r = await supabase.auth.getSession(); return (r.data && r.data.session) || null; }
+    catch (e) { return null; }
+  }
+
+  async function assinar() {
+    urls = {};
+    var supabase = await supaPromise;
+    var caminhos = [];
+    eps.forEach(function (e) {
+      if (e.ficheiro && caminhos.indexOf(e.ficheiro) < 0) caminhos.push(e.ficheiro);
+      if (e.ficheiro && e.capa && caminhos.indexOf(e.capa) < 0) caminhos.push(e.capa);
+    });
+    if (!supabase || !caminhos.length) return;
+    try {
+      var r = await supabase.storage.from(BUCKET).createSignedUrls(caminhos, 3600);
+      (r.data || []).forEach(function (d) { if (d.signedUrl) urls[d.path] = d.signedUrl; });
+    } catch (e) { console.warn('Não foi possível obter os vídeos', e); }
+  }
+
+  function tocar(i, autoplay) {
+    var ep = eps[i], id = idYoutube(ep.youtube);
+    player.innerHTML = '';
+    if (id) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0' + (autoplay ? '&autoplay=1' : '');
+      f.title = ep.titulo;
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      player.appendChild(f);
+    } else if (ep.ficheiro && urls[ep.ficheiro]) {
+      var v = document.createElement('video');
+      v.controls = true; v.preload = 'metadata'; v.playsInline = true;
+      v.setAttribute('controlsList', 'nodownload noremoteplayback'); v.disablePictureInPicture = true;
+      v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      v.src = urls[ep.ficheiro];
+      if (ep.capa && urls[ep.capa]) v.poster = urls[ep.capa];
+      v.setAttribute('aria-label', ep.titulo);
+      player.appendChild(v);
+      if (autoplay) v.play().catch(function () {});
+    } else {
+      var m = document.createElement('p');
+      m.style.cssText = 'color:#fff;padding:1.5rem;margin:0';
+      m.textContent = 'Este vídeo não está disponível neste momento.';
+      player.appendChild(m);
+    }
+    var mk = document.createElement('div');
+    mk.className = 'pc-marca-agua';
+    mk.textContent = '© AV News · ' + ((sessao && sessao.user && sessao.user.email) || 'Álvaro Velho');
+    player.appendChild(mk);
+    var tp = document.getElementById('pc-tipo-atual');
+    tp.textContent = ep.tipo || ''; tp.hidden = !ep.tipo;
+    document.getElementById('pc-titulo-atual').textContent = ep.titulo;
+    document.getElementById('pc-meta-atual').textContent = ep.data || '';
+    document.getElementById('pc-desc-atual').textContent = ep.descricao || '';
+    [].forEach.call(grelha.querySelectorAll('.pc-card'), function (c) {
+      c.setAttribute('aria-current', c.dataset.i === String(i) ? 'true' : 'false');
+    });
+  }
+
+  function construirGrelha() {
+    grelha.innerHTML = '';
+    var fb = document.getElementById('pc-filtros');
+    fb.innerHTML = ''; fb.hidden = true;
+    eps.forEach(function (ep, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pc-card'; b.dataset.i = String(i);
+      var capa = document.createElement('div'); capa.className = 'pc-capa';
+      var u = capaDe(ep); if (u) capa.style.backgroundImage = 'url("' + u + '")';
+      if (ep.tipo) { var tg = document.createElement('span'); tg.className = 'pc-tipo'; tg.textContent = ep.tipo; capa.appendChild(tg); }
+      li.dataset.tipo = ep.tipo || '';
+      var info = document.createElement('div'); info.className = 'pc-info';
+      var t = document.createElement('strong'); t.textContent = ep.titulo; info.appendChild(t);
+      if (ep.data) { var d = document.createElement('span'); d.textContent = ep.data; info.appendChild(d); }
+      b.appendChild(capa); b.appendChild(info);
+      b.addEventListener('click', function () { tocar(i, true); player.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      li.appendChild(b); grelha.appendChild(li);
+    });
+    var tipos = [];
+    eps.forEach(function (e) { if (e.tipo && tipos.indexOf(e.tipo) < 0) tipos.push(e.tipo); });
+    if (tipos.length > 1) {
+      fb.hidden = false;
+      ['Todos'].concat(tipos).forEach(function (nome, n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pc-filtro'; b.textContent = nome;
+        b.setAttribute('aria-pressed', n === 0 ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          [].forEach.call(fb.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          [].forEach.call(grelha.children, function (li) { li.hidden = n > 0 && li.dataset.tipo !== nome; });
+        });
+        fb.appendChild(b);
+      });
+    }
+  }
+
+  async function preparar() {
+    sessao = await obterSessao();
+    if (!sessao) {
+      zona.hidden = true; avisoVazio.hidden = true; avisoLogin.hidden = false;
+      document.getElementById('pc-login-link').setAttribute('href', linkLogin());
+      player.innerHTML = '';
+      return;
+    }
+    avisoLogin.hidden = true;
+    if (!eps.length) { zona.hidden = true; avisoVazio.hidden = false; return; }
+    avisoVazio.hidden = true; zona.hidden = false;
+    await assinar();
+    construirGrelha();
+    tocar(0, false);
+  }
+
+  var outros = [].filter.call(main.children, function (el) { return el !== vista; });
+
+  function atualizar() {
+    var ligado = location.hash === '#podcasts';
+    outros.forEach(function (el) { el.hidden = ligado; });
+    vista.hidden = !ligado;
+    if (ligado) {
+      preparar();
+      window.scrollTo(0, 0);
+      document.getElementById('pc-titulo').focus({ preventScroll: true });
+      document.title = 'Podcasts – Notícias Álvaro Velho';
+    } else {
+      player.innerHTML = ''; // pára o vídeo
+      document.title = 'Notícias Álvaro Velho – Jornal dos alunos da escola';
+    }
+  }
+
+  document.getElementById('pcVoltar').addEventListener('click', function () {
+    history.pushState('', document.title, location.pathname + location.search);
+    atualizar();
+  });
+  window.addEventListener('hashchange', atualizar);
+
+  // Se a pessoa entrar ou sair da conta com os podcasts abertos
+  supaPromise.then(function (supabase) {
+    if (!supabase) return;
+    supabase.auth.onAuthStateChange(function (ev, s) {
+      if (vista.hidden) return;
+      if (!!s !== !!sessao) preparar();
+    });
+  });
+
+  // Botão "Podcasts" no menu (o menu é criado por JavaScript)
+  function juntar() {
+    if (!nav || !nav.children.length || nav.querySelector('.nav-podcasts')) return;
+    var a = document.createElement('a');
+    a.href = '#podcasts';
+    a.className = 'nav-podcasts';
+    a.textContent = 'Podcasts';
+    var novo = document.createElement('span');
+    novo.className = 'nav-novo'; novo.setAttribute('aria-hidden', 'true'); novo.textContent = 'NOVO';
+    a.appendChild(novo);
+    var ref = nav.querySelector('a[href*="sugestoes"]');
+    nav.insertBefore(a, ref ? ref.nextSibling : nav.firstChild);
+  }
+  if (nav) { juntar(); new MutationObserver(juntar).observe(nav, { childList: true }); }
+
+  // ===== Proteção (dissuasão: não impede gravações externas) =====
+  function esconderTemp() {
+    player.style.visibility = 'hidden';
+    setTimeout(function () { player.style.visibility = ''; }, 1500);
+  }
+  vista.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  vista.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    if (vista.hidden) return;
+    var k = (e.key || '').toLowerCase();
+    if (k === 'printscreen' || ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p' || k === 'u'))) {
+      e.preventDefault(); esconderTemp();
+    }
+  });
+  document.addEventListener('keyup', function (e) {
+    if (vista.hidden || (e.key || '').toLowerCase() !== 'printscreen') return;
+    try { navigator.clipboard.writeText('Conteúdo protegido – AV News'); } catch (_) {}
+    esconderTemp();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) return;
+    var v = player.querySelector('video'); if (v) v.pause();
+  });
+
+  atualizar();
+})();
+</script>
+
+
+<script>
+/* Vídeo explicativo + acessibilidade do modal e dos separadores */
+(function () {
+  var fundo   = document.getElementById('modalFundo');
+  var caixa   = fundo.querySelector('.modal-caixa');
+  var fechar  = document.getElementById('modalFechar');
+  var abrirBt = document.getElementById('btnComoFunciona');
+  var passos  = document.getElementById('vistaPassos');
+  var vista   = document.getElementById('vistaVideo');
+  var video   = document.getElementById('videoComoFunciona');
+  var erro    = document.getElementById('videoErro');
+  var titulo  = document.getElementById('modalTitulo');
+
+  function mostrarVideo() {
+    passos.hidden = true;
+    vista.hidden = false;
+    caixa.classList.add('modo-video');
+    titulo.textContent = 'Vídeo explicativo';
+    video.play().catch(function () {});
+  }
+
+  function mostrarPassos() {
+    video.pause();
+    vista.hidden = true;
+    passos.hidden = false;
+    caixa.classList.remove('modo-video');
+    titulo.textContent = 'Como funciona o site';
+  }
+
+  document.getElementById('btnVideo').addEventListener('click', mostrarVideo);
+  document.getElementById('btnVoltarPassos').addEventListener('click', mostrarPassos);
+
+  // Se o ficheiro do vídeo não existir, mostra uma mensagem
+  // O erro só conta quando a ÚLTIMA fonte também falha (todas as fontes falharam)
+  var fontes = video.querySelectorAll('source');
+  fontes[fontes.length - 1].addEventListener('error', function () {
+    video.hidden = true;
+    erro.hidden = false;
+  });
+
+  function aberto() { return fundo.classList.contains('visivel'); }
+  var estavaAberto = aberto();
+  var quemAbriu = null;
+
+  // Quando o modal abre/fecha (por qualquer via): foco, leitores de ecrã, vídeo
+  new MutationObserver(function () {
+    var ab = aberto();
+    fundo.setAttribute('aria-hidden', ab ? 'false' : 'true');
+    if (ab && !estavaAberto) {
+      quemAbriu = (document.activeElement && document.activeElement !== document.body)
+        ? document.activeElement : abrirBt;
+      requestAnimationFrame(function () { fechar.focus(); });
+    }
+    if (!ab && estavaAberto) {
+      mostrarPassos();
+      if (quemAbriu && quemAbriu.focus) quemAbriu.focus();
+    }
+    estavaAberto = ab;
+  }).observe(fundo, { attributes: true, attributeFilter: ['class'] });
+
+  // Esc fecha o modal; Tab fica preso dentro do modal enquanto está aberto
+  document.addEventListener('keydown', function (e) {
+    if (!aberto()) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      fechar.click();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var els = [].slice.call(caixa.querySelectorAll('button, video[controls], a[href]'))
+      .filter(function (el) { return el.offsetParent !== null; });
+    if (!els.length) return;
+    var primeiro = els[0], ultimo = els[els.length - 1];
+    if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+  }, true);
+
+  // Separadores (Todas / Oficiais / Alunos): estado para leitores de ecrã
+  var abas = [].slice.call(document.querySelectorAll('.aba'));
+  function syncAbas() {
+    abas.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.classList.contains('ativa') ? 'true' : 'false');
+    });
+  }
+  abas.forEach(function (b) {
+    new MutationObserver(syncAbas).observe(b, { attributes: true, attributeFilter: ['class'] });
+  });
+  syncAbas();
+})();
+</script>
+
+</body>
+</html>
